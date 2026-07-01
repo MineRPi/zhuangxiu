@@ -1,6 +1,6 @@
 use axum::{extract::Path, Extension, Json};
 
-use crate::db::models::{CreateProjectRequest, Project};
+use crate::db::models::{CreateProjectRequest, Project, ProjectSummary};
 use crate::db::DbPool;
 use crate::error::AppError;
 use crate::extractors::AuthUser;
@@ -8,14 +8,28 @@ use crate::extractors::AuthUser;
 /// `GET /api/projects` — list all projects belonging to the authenticated user.
 ///
 /// Results are ordered by `sort_order` ascending, then `created_at` descending
-/// (newest first within the same sort position).
+/// (newest first within the same sort position).  Each entry includes the
+/// current in-progress stage and overall task-completion percentage.
 pub async fn list(
     Extension(pool): Extension<DbPool>,
     user: AuthUser,
-) -> Result<Json<Vec<Project>>, AppError> {
+) -> Result<Json<Vec<ProjectSummary>>, AppError> {
     let conn = pool.conn();
     let projects = crate::db::project::list(&conn, user.user_id)?;
-    Ok(Json(projects))
+
+    let mut summaries = Vec::with_capacity(projects.len());
+    for project in projects {
+        let pid = project.id;
+        let (current_stage, total_percent) =
+            crate::db::stage::calculate_progress(&conn, pid, user.user_id)?;
+        summaries.push(ProjectSummary {
+            project,
+            current_stage,
+            total_percent,
+        });
+    }
+
+    Ok(Json(summaries))
 }
 
 /// `POST /api/projects` — create a new project.
@@ -35,15 +49,22 @@ pub async fn create(
 /// `GET /api/projects/:id` — get a single project by ID.
 ///
 /// The project is scoped to the authenticated user (returns 404 if the project
-/// does not exist or belongs to another user).
+/// does not exist or belongs to another user).  Includes the current stage and
+/// task-completion percentage.
 pub async fn get_one(
     Extension(pool): Extension<DbPool>,
     user: AuthUser,
     Path(id): Path<i64>,
-) -> Result<Json<Project>, AppError> {
+) -> Result<Json<ProjectSummary>, AppError> {
     let conn = pool.conn();
     let project = crate::db::project::get_by_id(&conn, id, user.user_id)?;
-    Ok(Json(project))
+    let (current_stage, total_percent) =
+        crate::db::stage::calculate_progress(&conn, project.id, user.user_id)?;
+    Ok(Json(ProjectSummary {
+        project,
+        current_stage,
+        total_percent,
+    }))
 }
 
 /// `PUT /api/projects/:id` — update an existing project.

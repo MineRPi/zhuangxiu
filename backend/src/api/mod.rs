@@ -1,4 +1,4 @@
-use axum::{routing::{get, post}, Extension, Json, Router};
+use axum::{routing::{get, post, put}, Extension, Json, Router};
 use serde_json::{json, Value};
 
 use crate::config::Config;
@@ -6,6 +6,7 @@ use crate::db::DbPool;
 
 pub mod auth;
 pub mod projects;
+pub mod stage;
 // pub mod materials;
 // pub mod progress;
 
@@ -27,6 +28,18 @@ pub fn router(pool: DbPool, config: Config) -> Router {
             get(projects::get_one)
                 .put(projects::update)
                 .delete(projects::delete),
+        )
+        .route(
+            "/api/projects/:pid/stages",
+            get(stage::list),
+        )
+        .route(
+            "/api/projects/:pid/stages/:sid",
+            get(stage::detail).put(stage::update_status),
+        )
+        .route(
+            "/api/projects/:pid/tasks/:tid",
+            put(stage::toggle_task),
         )
         .layer(Extension(pool))
         .layer(Extension(config))
