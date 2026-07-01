@@ -20,6 +20,8 @@ pub enum AppError {
     BadRequest(String),
     /// 502 — WeChat API error (bad gateway)
     WechatApi(String),
+    /// 502 — LLM API error (bad gateway)
+    LlmApi(String),
     /// 500 — internal server error
     Internal(String),
 }
@@ -31,6 +33,7 @@ impl IntoResponse for AppError {
             AppError::NotFound(m) => (StatusCode::NOT_FOUND, m),
             AppError::BadRequest(m) => (StatusCode::BAD_REQUEST, m),
             AppError::WechatApi(m) => (StatusCode::BAD_GATEWAY, m),
+            AppError::LlmApi(m) => (StatusCode::BAD_GATEWAY, m),
             AppError::Internal(m) => (StatusCode::INTERNAL_SERVER_ERROR, m),
         };
 

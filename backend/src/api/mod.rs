@@ -7,6 +7,7 @@ use crate::db::DbPool;
 pub mod auth;
 pub mod projects;
 pub mod stage;
+pub mod ai;
 // pub mod materials;
 // pub mod progress;
 
@@ -41,6 +42,13 @@ pub fn router(pool: DbPool, config: Config) -> Router {
             "/api/projects/:pid/tasks/:tid",
             put(stage::toggle_task),
         )
+        // ---- AI config & chat ----
+        .route(
+            "/api/ai/config",
+            get(ai::get_config).put(ai::upsert_config),
+        )
+        .route("/api/ai/config/test", post(ai::test_config))
+        .route("/api/projects/:pid/ai/chat", post(ai::chat))
         .layer(Extension(pool))
         .layer(Extension(config))
 }

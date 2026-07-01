@@ -9,6 +9,7 @@ pub mod models;
 pub mod project;
 pub mod stage;
 pub mod task;
+pub mod ai_config;
 
 /// A shared SQLite connection pool (single-connection, mutex-guarded).
 ///

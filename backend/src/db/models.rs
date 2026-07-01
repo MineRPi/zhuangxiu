@@ -188,3 +188,23 @@ pub struct UpdateAiConfigRequest {
     pub model: Option<String>,
     pub enabled: Option<bool>,
 }
+
+/// A single chat message in a conversation.
+#[derive(Debug, Clone, Deserialize)]
+pub struct ChatMessage {
+    pub role: String,
+    pub content: String,
+}
+
+/// Request body for `POST /api/projects/:pid/ai/chat`.
+#[derive(Debug, Deserialize)]
+pub struct ChatRequest {
+    pub messages: Vec<ChatMessage>,
+}
+
+/// Response body for the chat endpoint.
+#[derive(Debug, Serialize)]
+pub struct ChatResponse {
+    pub reply: String,
+    pub model: String,
+}

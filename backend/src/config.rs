@@ -15,6 +15,8 @@ pub struct Config {
     pub wechat_app_id: String,
     /// WeChat Mini Program App Secret
     pub wechat_app_secret: String,
+    /// Encryption key for AI config API keys (reserved for v2 encryption).
+    pub encrypt_key: String,
 }
 
 impl Config {
@@ -37,6 +39,8 @@ impl Config {
             wechat_app_id: env::var("WECHAT_APP_ID").expect("WECHAT_APP_ID must be set"),
             wechat_app_secret: env::var("WECHAT_APP_SECRET")
                 .expect("WECHAT_APP_SECRET must be set"),
+            encrypt_key: env::var("ENCRYPT_KEY")
+                .unwrap_or_else(|_| "change-me-in-production".to_string()),
         }
     }
 }
