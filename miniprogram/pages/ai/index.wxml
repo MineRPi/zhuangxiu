@@ -1,3 +1,92 @@
 <view class="page">
-  <text>AI 助手</text>
+  <!-- ========== 未登录 ========== -->
+  <view wx:if="{{!hasUser}}" class="status-prompt">
+    <text class="prompt-icon">🔒</text>
+    <text class="prompt-text">请先登录</text>
+  </view>
+
+  <!-- ========== 已登录但未配置 AI ========== -->
+  <view wx:elif="{{!configured}}" class="status-prompt">
+    <text class="prompt-icon">🔧</text>
+    <text class="prompt-text">请先在「我的」页面中配置 AI 密钥</text>
+  </view>
+
+  <!-- ========== 聊天界面 ========== -->
+  <view wx:else class="chat-container">
+    <!-- 顶部项目选择器 -->
+    <view class="top-bar">
+      <picker
+        mode="selector"
+        range="{{projects}}"
+        range-key="name"
+        value="{{currentProjectIndex}}"
+        bindchange="onProjectChange"
+      >
+        <view class="picker-trigger">
+          <text class="picker-label">项目：</text>
+          <text class="picker-value">{{currentProjectName}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+      <button class="clear-btn" bindtap="clearHistory">清除记录</button>
+    </view>
+
+    <!-- 消息列表 -->
+    <scroll-view class="msg-list" scroll-y="true" scroll-into-view="msg-bottom" scroll-with-animation>
+      <view wx:if="{{messages.length === 0}}" class="empty-chat">
+        <text class="empty-icon">💬</text>
+        <text class="empty-text">开始和 AI 助手对话吧</text>
+      </view>
+      <view
+        class="msg-item {{item.role === 'user' ? 'user' : 'ai'}}"
+        wx:for="{{messages}}"
+        wx:key="time"
+        wx:for-index="idx"
+      >
+        <view class="msg-avatar">{{item.role === 'user' ? '👤' : '🤖'}}</view>
+        <view class="msg-bubble">
+          <text class="msg-content">{{item.content}}</text>
+          <text class="msg-time">{{formatTime(item.time)}}</text>
+        </view>
+      </view>
+
+      <!-- 加载中占位 -->
+      <view wx:if="{{loading}}" class="msg-item ai">
+        <view class="msg-avatar">🤖</view>
+        <view class="msg-bubble">
+          <text class="msg-content thinking">思考中...</text>
+        </view>
+      </view>
+
+      <view id="msg-bottom"></view>
+    </scroll-view>
+
+    <!-- 快捷提问 -->
+    <view class="quick-questions" wx:if="{{messages.length === 0}}">
+      <view
+        class="quick-btn"
+        wx:for="{{quickQuestions}}"
+        wx:key="*this"
+        data-question="{{item}}"
+        bindtap="onQuickQuestion"
+      >
+        <text>{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 输入区域 -->
+    <view class="input-area">
+      <input
+        class="text-input"
+        type="text"
+        placeholder="输入消息..."
+        value="{{inputText}}"
+        bindinput="onInput"
+        disabled="{{loading}}"
+      />
+      <button class="send-btn" bindtap="sendMessage" disabled="{{!inputText.trim() || loading}}">
+        发送
+      </button>
+    </view>
+  </view>
 </view>

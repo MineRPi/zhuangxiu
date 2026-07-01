@@ -1,3 +1,84 @@
 <view class="page">
-  <text>个人设置</text>
+  <!-- ========== 用户信息 ========== -->
+  <view class="section user-section">
+    <view class="user-info">
+      <view class="avatar">{{user ? '👤' : '❓'}}</view>
+      <view class="user-detail">
+        <text class="nickname">{{user?.nickName || '未登录'}}</text>
+        <text class="sub-info">{{user?.desc || ''}}</text>
+      </view>
+    </view>
+    <button class="logout-btn" bindtap="logout">退出登录</button>
+  </view>
+
+  <!-- ========== 我的项目 ========== -->
+  <view class="section menu-section">
+    <view class="menu-item" bindtap="goToHome">
+      <text class="menu-icon">📋</text>
+      <text class="menu-text">我的项目（{{projectCount}}个）</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- ========== AI 配置（仅已登录） ========== -->
+  <view wx:if="{{user}}" class="section config-section">
+    <view class="section-title">🔧 AI 配置</view>
+
+    <!-- 启用开关 -->
+    <view class="form-item">
+      <text class="form-label">启用 AI</text>
+      <switch checked="{{enabled}}" bindchange="onEnabledChange" color="#07c160"/>
+    </view>
+
+    <!-- Provider 选择 -->
+    <view class="form-item">
+      <text class="form-label">Provider</text>
+      <picker
+        mode="selector"
+        range="{{providers}}"
+        value="{{providerIndex}}"
+        bindchange="onProviderChange"
+      >
+        <view class="picker-value">{{provider}}</view>
+      </picker>
+    </view>
+
+    <!-- API 地址 -->
+    <view class="form-item">
+      <text class="form-label">API 地址</text>
+      <input class="form-input" type="text" placeholder="https://api.openai.com/v1" value="{{apiBase}}" bindinput="onApiBaseInput"/>
+    </view>
+
+    <!-- API Key -->
+    <view class="form-item">
+      <text class="form-label">API Key</text>
+      <input class="form-input" type="text" password="{{true}}" placeholder="sk-..." value="{{apiKey}}" bindinput="onApiKeyInput"/>
+    </view>
+
+    <!-- 模型名 -->
+    <view class="form-item">
+      <text class="form-label">模型</text>
+      <input class="form-input" type="text" placeholder="gpt-4o-mini" value="{{model}}" bindinput="onModelInput"/>
+    </view>
+
+    <!-- 按钮组 -->
+    <view class="btn-group">
+      <button class="btn primary" bindtap="saveConfig">💾 保存</button>
+      <button class="btn secondary" bindtap="testConnection" disabled="{{testing}}">
+        {{testing ? '测试中...' : '🔗 测试连接'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- ========== 关于 ========== -->
+  <view class="section about-section">
+    <view class="section-title">ℹ️ 关于</view>
+    <text class="about-text">装修进度管家 v1.0</text>
+    <text class="about-text">帮助你管理装修项目的每个阶段</text>
+  </view>
+
+  <!-- ========== 底部操作 ========== -->
+  <view class="bottom-actions">
+    <button class="danger-btn" bindtap="clearConfig">清除配置</button>
+  </view>
 </view>

@@ -1,3 +1,201 @@
 .page {
-  padding: 20rpx;
+  padding: 30rpx;
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding-bottom: calc(30rpx + env(safe-area-inset-bottom));
+}
+
+/* ========== 区块通用 ========== */
+.section {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 24rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+/* ========== 用户信息 ========== */
+.user-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #e8f5e9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+}
+
+.user-detail {
+  display: flex;
+  flex-direction: column;
+}
+
+.nickname {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.sub-info {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.logout-btn {
+  font-size: 24rpx;
+  color: #ff4444;
+  background: none;
+  border: none;
+  padding: 0;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.logout-btn::after {
+  border: none;
+}
+
+/* ========== 菜单 ========== */
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 8rpx 0;
+}
+
+.menu-icon {
+  font-size: 32rpx;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: #ccc;
+}
+
+/* ========== 表单 ========== */
+.form-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.form-item:last-of-type {
+  border-bottom: none;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #333;
+  flex-shrink: 0;
+  width: 160rpx;
+}
+
+.form-input {
+  flex: 1;
+  text-align: right;
+  font-size: 26rpx;
+  color: #666;
+  height: 56rpx;
+  padding: 0 8rpx;
+}
+
+.picker-value {
+  font-size: 26rpx;
+  color: #666;
+  text-align: right;
+}
+
+/* ========== 按钮组 ========== */
+.btn-group {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 28rpx;
+}
+
+.btn {
+  flex: 1;
+  font-size: 26rpx;
+  border-radius: 12rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  border: none;
+}
+
+.btn::after {
+  border: none;
+}
+
+.btn.primary {
+  background: #07c160;
+  color: #fff;
+}
+
+.btn.secondary {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.btn[disabled] {
+  opacity: 0.6;
+}
+
+/* ========== 关于 ========== */
+.about-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.about-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* ========== 底部操作 ========== */
+.bottom-actions {
+  margin-top: 16rpx;
+  text-align: center;
+}
+
+.danger-btn {
+  font-size: 26rpx;
+  color: #ff4444;
+  background: none;
+  border: none;
+}
+
+.danger-btn::after {
+  border: none;
 }
