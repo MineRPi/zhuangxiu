@@ -5,7 +5,7 @@ use crate::config::Config;
 use crate::db::DbPool;
 
 pub mod auth;
-// pub mod projects;
+pub mod projects;
 // pub mod materials;
 // pub mod progress;
 
@@ -18,6 +18,16 @@ pub fn router(pool: DbPool, config: Config) -> Router {
     Router::new()
         .route("/health", get(health_check))
         .route("/api/auth/login", post(auth::login))
+        .route(
+            "/api/projects",
+            get(projects::list).post(projects::create),
+        )
+        .route(
+            "/api/projects/:id",
+            get(projects::get_one)
+                .put(projects::update)
+                .delete(projects::delete),
+        )
         .layer(Extension(pool))
         .layer(Extension(config))
 }

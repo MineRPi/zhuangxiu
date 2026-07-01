@@ -6,6 +6,7 @@ use crate::error::AppError;
 
 pub mod migrate;
 pub mod models;
+pub mod project;
 
 /// A shared SQLite connection pool (single-connection, mutex-guarded).
 ///
