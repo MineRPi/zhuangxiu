@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/project/index",
+    "pages/stage/index",
+    "pages/create/index",
+    "pages/ai/index",
+    "pages/profile/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "装修进度管家",
+    "navigationBarBackgroundColor": "#07c160",
+    "navigationBarTextStyle": "white"
+  },
+  "usingComponents": {},
+  "sitemapLocation": "sitemap.json"
+}
