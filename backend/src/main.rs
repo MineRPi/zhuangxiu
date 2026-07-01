@@ -19,9 +19,11 @@ async fn main() {
     dotenvy::dotenv().ok();
 
     let config = config::Config::from_env();
-    let _pool = db::DbPool::new(&config).expect("Failed to connect to database");
+    let pool = db::DbPool::new(&config).expect("Failed to connect to database");
 
-    let app = api::router();
+    db::migrate::run(&pool).expect("Database migration failed");
+
+    let app = api::router(pool, config.clone());
 
     let addr: SocketAddr = format!("{}:{}", config.host, config.port)
         .parse()

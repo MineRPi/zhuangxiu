@@ -4,6 +4,9 @@ use std::sync::{Arc, Mutex};
 use crate::config::Config;
 use crate::error::AppError;
 
+pub mod migrate;
+pub mod models;
+
 /// A shared SQLite connection pool (single-connection, mutex-guarded).
 ///
 /// For this application's expected concurrency a single connection behind a
