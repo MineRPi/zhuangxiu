@@ -8,6 +8,7 @@ pub mod auth;
 pub mod projects;
 pub mod stage;
 pub mod ai;
+pub mod notification;
 // pub mod materials;
 // pub mod progress;
 
@@ -49,6 +50,9 @@ pub fn router(pool: DbPool, config: Config) -> Router {
         )
         .route("/api/ai/config/test", post(ai::test_config))
         .route("/api/projects/:pid/ai/chat", post(ai::chat))
+        // ---- Notification ----
+        .route("/api/subscribe", post(notification::subscribe))
+        .route("/api/notifications", get(notification::list))
         .layer(Extension(pool))
         .layer(Extension(config))
 }

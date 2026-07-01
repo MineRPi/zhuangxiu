@@ -24,6 +24,17 @@ async fn main() {
 
     db::migrate::run(&pool).expect("Database migration failed");
 
+    // Clone state for the background scheduler.
+    let sched_pool = pool.clone();
+    let sched_config = config.clone();
+
+    // Start the daily notification scheduler in a background task.
+    tokio::spawn(async move {
+        if let Err(e) = service::scheduler::start(sched_pool, sched_config).await {
+            tracing::error!("Notification scheduler failed: {}", e);
+        }
+    });
+
     let app = api::router(pool, config.clone());
 
     let addr: SocketAddr = format!("{}:{}", config.host, config.port)
