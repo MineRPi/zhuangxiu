@@ -1,3 +1,63 @@
 <view class="page">
-  <text>新建项目</text>
+  <view class="form">
+    <!-- 项目名称 -->
+    <view class="form-item">
+      <view class="label">
+        <text class="required">*</text>
+        <text>项目名称</text>
+      </view>
+      <input class="input" placeholder="请输入项目名称" value="{{name}}" bindinput="onNameInput" />
+    </view>
+
+    <!-- 地址 -->
+    <view class="form-item">
+      <view class="label">
+        <text>地址</text>
+      </view>
+      <input class="input" placeholder="请输入装修地址" value="{{address}}" bindinput="onAddressInput" />
+    </view>
+
+    <!-- 面积 -->
+    <view class="form-item">
+      <view class="label">
+        <text>面积 (m²)</text>
+      </view>
+      <input class="input" type="digit" placeholder="请输入面积" value="{{area}}" bindinput="onAreaInput" />
+    </view>
+
+    <!-- 装修方式 -->
+    <view class="form-item">
+      <view class="label">
+        <text>装修方式</text>
+      </view>
+      <picker class="picker" mode="selector" range="{{contractTypes}}" value="{{contractTypeIndex}}" bindchange="onContractTypeChange">
+        <view class="picker-value">{{contractTypes[contractTypeIndex]}}</view>
+      </picker>
+    </view>
+
+    <!-- 是否有监理 -->
+    <view class="form-item form-item-switch">
+      <view class="label">
+        <text>是否有监理</text>
+      </view>
+      <switch class="switch" checked="{{hasSupervisor}}" bindchange="onSupervisorChange" color="#07c160" />
+    </view>
+
+    <!-- 开工日期 -->
+    <view class="form-item">
+      <view class="label">
+        <text>开工日期</text>
+      </view>
+      <picker class="picker" mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+        <view class="picker-value {{startDate ? '' : 'placeholder'}}">{{startDate ? startDate : '请选择开工日期'}}</view>
+      </picker>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="form-actions">
+      <button class="submit-btn" type="primary" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">
+        {{submitting ? '提交中...' : '创建项目'}}
+      </button>
+    </view>
+  </view>
 </view>
