@@ -1,0 +1,17 @@
+# Rust build artifacts
+target/
+
+# Environment files
+.env
+
+# Database files
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
