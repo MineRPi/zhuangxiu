@@ -1,3 +1,44 @@
 <view class="page">
-  <text>首页</text>
+  <!-- 顶部 header -->
+  <view class="header">
+    <text class="title">我的装修项目</text>
+    <button class="add-btn" bindtap="goToCreate">+ 新建</button>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+
+  <!-- 空项目引导 -->
+  <view wx:elif="{{projects.length === 0}}" class="empty">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">还没有装修项目</text>
+    <text class="sub">点击下方按钮创建你的第一个装修项目</text>
+    <button class="create-btn" bindtap="goToCreate">创建项目</button>
+  </view>
+
+  <!-- 项目列表 -->
+  <view wx:else class="project-list">
+    <view
+      class="project-card"
+      wx:for="{{projects}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goToProject"
+    >
+      <view class="card-header">
+        <text class="project-name">{{item.name}}</text>
+        <text class="badge">{{item.contract_type === 'half' ? '半包' : '全包'}}</text>
+        <text wx:if="{{item.has_supervisor}}" class="badge supervisor">有监理</text>
+      </view>
+      <view class="card-body">
+        <text>{{item.area}}m²</text>
+        <text class="divider">|</text>
+        <text>当前：阶段{{item.current_stage}}</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{item.total_percent}}%"></view>
+      </view>
+      <text class="percent">{{item.total_percent}}%</text>
+    </view>
+  </view>
 </view>

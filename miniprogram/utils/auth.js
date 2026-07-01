@@ -29,4 +29,10 @@ const login = () => {
   });
 };
 
-module.exports = { login };
+/**
+ * 确保已登录 — 如果 token 不存在则自动走 login 流程
+ * @returns {Promise<string>} token
+ */
+const checkLogin = () => login();
+
+module.exports = { login, checkLogin };
