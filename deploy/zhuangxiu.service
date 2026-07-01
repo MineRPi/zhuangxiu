@@ -1,0 +1,24 @@
+[Unit]
+Description=装修进度管家 - Rust Backend
+Documentation=https://github.com/your/repo
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/zhuangxiu
+EnvironmentFile=/opt/zhuangxiu/.env
+ExecStart=/opt/zhuangxiu/zhuangxiu-server
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# 安全限制
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

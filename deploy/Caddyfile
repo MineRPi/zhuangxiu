@@ -1,0 +1,26 @@
+# Caddyfile — 比 Nginx 更简单的反向代理方案
+# Caddy 自动申请和续期 SSL 证书，无需 certbot
+# 安装: https://caddyserver.com/docs/install
+# 运行: sudo caddy run
+
+zhuangxiu.example.com {
+    # 反向代理到 Rust 后端
+    reverse_proxy /api/* 127.0.0.1:3000
+    reverse_proxy /health 127.0.0.1:3000
+
+    # 超时设置（AI 接口可能较慢）
+    reverse_proxy /api/projects/*/ai/* 127.0.0.1:3000 {
+        flush_interval -1
+    }
+
+    # 日志
+    log {
+        output file /var/log/caddy/zhuangxiu.log
+    }
+
+    # 安全头
+    header /* {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+    }
+}

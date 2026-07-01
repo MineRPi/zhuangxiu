@@ -1,0 +1,25 @@
+# Rust build artifacts
+backend/target/
+
+# Environment files
+.env
+
+# Database files
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Task tracking (internal subagent state)
+.superpowers/sdd/*.md
+.superpowers/sdd/*.diff
+!.superpowers/sdd/progress.md
+
+# Deployment artifacts
+zhuangxiu-server
