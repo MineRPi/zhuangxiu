@@ -18,6 +18,8 @@ pub enum AppError {
     NotFound(String),
     /// 400 — bad request / validation failure
     BadRequest(String),
+    /// 502 — WeChat API error (bad gateway)
+    WechatApi(String),
     /// 500 — internal server error
     Internal(String),
 }
@@ -28,6 +30,7 @@ impl IntoResponse for AppError {
             AppError::Unauthorized(m) => (StatusCode::UNAUTHORIZED, m),
             AppError::NotFound(m) => (StatusCode::NOT_FOUND, m),
             AppError::BadRequest(m) => (StatusCode::BAD_REQUEST, m),
+            AppError::WechatApi(m) => (StatusCode::BAD_GATEWAY, m),
             AppError::Internal(m) => (StatusCode::INTERNAL_SERVER_ERROR, m),
         };
 
@@ -50,5 +53,11 @@ impl From<jsonwebtoken::errors::Error> for AppError {
 impl From<serde_json::Error> for AppError {
     fn from(e: serde_json::Error) -> Self {
         AppError::Internal(format!("Serialization error: {}", e))
+    }
+}
+
+impl From<reqwest::Error> for AppError {
+    fn from(e: reqwest::Error) -> Self {
+        AppError::WechatApi(format!("WeChat request failed: {}", e))
     }
 }

@@ -1,11 +1,10 @@
-use axum::{routing::get, Extension, Json, Router};
+use axum::{routing::{get, post}, Extension, Json, Router};
 use serde_json::{json, Value};
 
 use crate::config::Config;
 use crate::db::DbPool;
 
-// Future route submodules (to be implemented in later tasks):
-// pub mod auth;
+pub mod auth;
 // pub mod projects;
 // pub mod materials;
 // pub mod progress;
@@ -18,6 +17,7 @@ use crate::db::DbPool;
 pub fn router(pool: DbPool, config: Config) -> Router {
     Router::new()
         .route("/health", get(health_check))
+        .route("/api/auth/login", post(auth::login))
         .layer(Extension(pool))
         .layer(Extension(config))
 }
