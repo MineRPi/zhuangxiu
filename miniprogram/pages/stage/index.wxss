@@ -1,3 +1,213 @@
 .page {
-  padding: 20rpx;
+  padding: 30rpx;
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.loading-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* ========== 阶段头部 ========== */
+.stage-header {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.stage-title-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.stage-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  flex: 1;
+}
+
+.stage-status {
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  white-space: nowrap;
+}
+
+.stage-status.pending {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.stage-status.in_progress {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.stage-status.completed {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.stage-status.skipped {
+  background: #f5f5f5;
+  color: #999;
+}
+
+.stage-duration {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.progress-area {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 12rpx;
+  background: #e0e0e0;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 6rpx;
+  transition: width 0.3s ease;
+}
+
+.progress-fill.pending {
+  background: #ff9800;
+}
+
+.progress-fill.in_progress {
+  background: #07c160;
+}
+
+.progress-fill.completed {
+  background: #07c160;
+}
+
+.progress-fill.skipped {
+  background: #bdbdbd;
+}
+
+.progress-label {
+  font-size: 24rpx;
+  color: #666;
+  white-space: nowrap;
+}
+
+/* ========== 任务分组 ========== */
+.task-group {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.group-title {
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.group-count {
+  font-size: 24rpx;
+  color: #ff9800;
+}
+
+/* 任务项 */
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 20rpx 0;
+  min-height: 48rpx;
+}
+
+.task-item:not(:last-child) {
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+/* Checkbox 圆形 */
+.checkbox {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  border: 2rpx solid #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 16rpx;
+  margin-top: 4rpx;
+  transition: all 0.2s;
+}
+
+.checkbox.checked {
+  background: #07c160;
+  border-color: #07c160;
+}
+
+.checkmark {
+  font-size: 22rpx;
+  color: #fff;
+  font-weight: bold;
+}
+
+.task-content {
+  font-size: 26rpx;
+  color: #333;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.task-item.done .task-content {
+  color: #bbb;
+  text-decoration: line-through;
+}
+
+/* ========== 温馨提示 ========== */
+.tips-section {
+  background: #fff8e1;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-top: 8rpx;
+  margin-bottom: 40rpx;
+}
+
+.tips-title {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #f57f17;
+  margin-bottom: 12rpx;
+}
+
+.tips-content {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.8;
+  white-space: pre-line;
 }
