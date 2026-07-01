@@ -1,3 +1,48 @@
 <view class="page">
-  <text>项目详情</text>
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text>加载中...</text>
+  </view>
+  <view wx:else>
+    <!-- 项目信息头部 -->
+    <view class="project-info">
+      <text class="project-name">{{project.name}}</text>
+      <text class="tag">{{project.contract_type === 'half' ? '半包' : '全包'}}</text>
+      <text wx:if="{{project.has_supervisor}}" class="tag supervisor">有监理</text>
+      <text class="area">{{project.area}}m²</text>
+    </view>
+
+    <!-- 时间线 -->
+    <view class="timeline">
+      <view
+        class="stage-item {{item.progress}}"
+        wx:for="{{stages}}"
+        wx:key="id"
+        data-sid="{{item.sort_order}}"
+        bindtap="goToStage"
+      >
+        <!-- 左侧竖线 + 图标 -->
+        <view class="stage-icon-wrap">
+          <view class="stage-icon">{{getStatusIcon(item.progress)}}</view>
+        </view>
+
+        <!-- 右侧内容卡片 -->
+        <view class="stage-content">
+          <view class="stage-header">
+            <text class="stage-name">{{item.name}}</text>
+            <text class="stage-duration">{{item.duration_min}}-{{item.duration_max}}天</text>
+          </view>
+          <view wx:if="{{item.total_count > 0}}" class="stage-progress">
+            <view class="progress-bar">
+              <view
+                class="progress-fill {{item.progress}}"
+                style="width:{{item.total_count > 0 ? (item.completed_count / item.total_count * 100) : 0}}%"
+              ></view>
+            </view>
+            <text class="stage-pct">{{item.total_count > 0 ? Math.round(item.completed_count / item.total_count * 100) : 0}}%</text>
+          </view>
+          <text wx:if="{{item.total_count === 0}}" class="stage-desc">{{item.description}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
 </view>
